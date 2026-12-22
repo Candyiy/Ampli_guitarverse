@@ -1,0 +1,1863 @@
+/* ==========================================================================
+   GUITARVERSE · Escenario de amplificación esqueumórfico
+   Identidad visual propia basada en CSS/SVG: cuero/vinilo, panel metálico,
+   perillas 3D, rejilla, conos con profundidad, pilotos y jacks de 6,35 mm.
+   ========================================================================== */
+
+.gv-amp-stage {
+  /* Tema por defecto (se sobrescribe con cada skin de modelo). */
+  --panel-hi: #e9edf2;
+  --panel: #b8bfc9;
+  --panel-lo: #79818c;
+  --panel-ink: #171c23;
+  --panel-ink-dim: #3f4752;
+  --accent: #e0a267;
+  --accent-glow: rgba(224, 162, 103, 0.55);
+  --logo: #171c23;
+  --tolex-hi: #1e1e20;
+  --tolex: #0e0e10;
+  --tolex-lo: #050506;
+  --tolex-stitch: rgba(190, 160, 100, 0.55);
+  --serial-ink: rgba(255, 255, 255, 0.52);
+  --grille-base: #0d0d0d;
+  --grille-a: rgba(255, 255, 255, 0.07);
+  --grille-b: rgba(0, 0, 0, 0.55);
+  --grille-line: rgba(0, 0, 0, 0.5);
+  --grille-step: 7px;
+  --knob-skirt: #131417;
+  --knob-skirt-hi: #3d4046;
+  --knob-face-hi: #555a62;
+  --knob-face: #1d2025;
+  --knob-face-lo: #08090b;
+  --knob-pointer: #f1d7a8;
+  --knob-tick: var(--panel-ink-dim);
+  --knob-num: var(--panel-ink-dim);
+  --lamp-on: #ff7a3d;
+  --lamp-glow: rgba(255, 100, 45, 0.85);
+  --lamp-glow-soft: rgba(255, 100, 45, 0.3);
+  --stage-glow: rgba(224, 162, 103, 0.1);
+  --knob-midi-ink: #9aa5b5;
+
+  position: relative;
+  border-radius: 1.25rem;
+  padding: clamp(14px, 2vw, 28px);
+  background:
+    radial-gradient(120% 90% at 50% -10%, #1a2029 0%, #0e1116 46%, #080a0d 100%);
+  border: 1px solid #222a35;
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.gv-amp-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 44% at 50% 48%, var(--stage-glow), transparent 72%);
+}
+
+.gv-amp-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------------- Skins -- */
+
+.gv-skin-british-rock {
+  --tolex-hi: #1d1b18;
+  --tolex: #0d0c0b;
+  --tolex-lo: #040404;
+  --tolex-stitch: rgba(206, 168, 88, 0.5);
+  --panel-hi: #f3dc9a;
+  --panel: #c9a24b;
+  --panel-lo: #83621f;
+  --panel-ink: #1e1607;
+  --panel-ink-dim: #46350f;
+  --accent: #f4c65e;
+  --accent-glow: rgba(244, 198, 94, 0.55);
+  --logo: #241a09;
+  --knob-skirt: #0c0b0a;
+  --knob-skirt-hi: #3b3428;
+  --knob-face-hi: #443c2e;
+  --knob-face: #17130e;
+  --knob-face-lo: #070604;
+  --knob-pointer: #f7d88a;
+  --grille-base: #0e0d0b;
+  --grille-a: rgba(228, 202, 136, 0.22);
+  --grille-b: rgba(0, 0, 0, 0.6);
+  --grille-line: rgba(0, 0, 0, 0.55);
+  --knob-midi-ink: #9aa5b5;
+  --stage-glow: rgba(244, 198, 94, 0.1);
+}
+
+.gv-skin-american-clean {
+  --tolex-hi: #2a2b2f;
+  --tolex: #121316;
+  --tolex-lo: #050507;
+  --tolex-stitch: rgba(186, 194, 205, 0.5);
+  --panel-hi: #ffffff;
+  --panel: #ccd1d8;
+  --panel-lo: #868d98;
+  --panel-ink: #1a2029;
+  --panel-ink-dim: #4b535f;
+  --accent: #6fb6f2;
+  --accent-glow: rgba(111, 182, 242, 0.55);
+  --logo: #18202b;
+  --knob-skirt: #101216;
+  --knob-skirt-hi: #4b5059;
+  --knob-face-hi: #4d5560;
+  --knob-face: #171a1f;
+  --knob-face-lo: #07080a;
+  --knob-pointer: #e9f1f9;
+  --grille-base: #aeb5be;
+  --grille-a: rgba(255, 255, 255, 0.42);
+  --grille-b: rgba(48, 56, 68, 0.3);
+  --grille-line: rgba(52, 60, 72, 0.32);
+  --grille-step: 6px;
+  --knob-midi-ink: #9aa5b5;
+  --stage-glow: rgba(111, 182, 242, 0.1);
+}
+
+.gv-skin-vintage-blues {
+  --tolex-hi: #ecd9b2;
+  --tolex: #c9ac7a;
+  --tolex-lo: #8d6f45;
+  --tolex-stitch: rgba(88, 60, 28, 0.55);
+  --serial-ink: rgba(48, 31, 12, 0.62);
+  --panel-hi: #e6c98b;
+  --panel: #a9854c;
+  --panel-lo: #5f4624;
+  --panel-ink: #1f1508;
+  --panel-ink-dim: #422f12;
+  --accent: #f2c879;
+  --accent-glow: rgba(242, 200, 121, 0.5);
+  --logo: #20160a;
+  --knob-skirt: #3f2c15;
+  --knob-skirt-hi: #7a5b35;
+  --knob-face-hi: #fff4dc;
+  --knob-face: #e3cfa6;
+  --knob-face-lo: #9a7d4d;
+  --knob-pointer: #3a2510;
+  --grille-base: #b29262;
+  --grille-a: rgba(255, 238, 200, 0.34);
+  --grille-b: rgba(74, 48, 20, 0.34);
+  --grille-line: rgba(72, 46, 18, 0.42);
+  --stage-glow: rgba(242, 200, 121, 0.1);
+}
+
+.gv-skin-modern-metal {
+  --tolex-hi: #202124;
+  --tolex: #0b0b0d;
+  --tolex-lo: #030304;
+  --tolex-stitch: rgba(200, 40, 40, 0.55);
+  --panel-hi: #41454d;
+  --panel: #23262c;
+  --panel-lo: #0f1114;
+  --panel-ink: #f1f4f8;
+  --panel-ink-dim: #9aa2ae;
+  --accent: #ff4d4d;
+  --accent-glow: rgba(255, 77, 77, 0.6);
+  --logo: #ff4d4d;
+  --knob-skirt: #0a0a0c;
+  --knob-skirt-hi: #3d4046;
+  --knob-face-hi: #383b41;
+  --knob-face: #131519;
+  --knob-face-lo: #050506;
+  --knob-pointer: #ff5959;
+  --grille-base: #09090a;
+  --grille-a: rgba(255, 70, 70, 0.14);
+  --grille-b: rgba(0, 0, 0, 0.6);
+  --grille-line: rgba(0, 0, 0, 0.55);
+  --lamp-on: #ff3b30;
+  --lamp-glow: rgba(255, 59, 48, 0.9);
+  --lamp-glow-soft: rgba(255, 59, 48, 0.35);
+  --stage-glow: rgba(255, 77, 77, 0.12);
+}
+
+.gv-skin-class-a-chime {
+  --tolex-hi: #23362a;
+  --tolex: #122018;
+  --tolex-lo: #070e0a;
+  --tolex-stitch: rgba(214, 180, 104, 0.55);
+  --panel-hi: #f7f9f8;
+  --panel: #c4cac7;
+  --panel-lo: #7b8481;
+  --panel-ink: #10201a;
+  --panel-ink-dim: #3a4a43;
+  --accent: #e0bc6c;
+  --accent-glow: rgba(224, 188, 108, 0.55);
+  --logo: #10201a;
+  --knob-skirt: #0e1712;
+  --knob-skirt-hi: #3f5548;
+  --knob-face-hi: #43594b;
+  --knob-face: #142219;
+  --knob-face-lo: #060c08;
+  --knob-pointer: #f0d391;
+  --grille-base: #102018;
+  --grille-a: rgba(214, 180, 104, 0.42);
+  --grille-b: rgba(0, 0, 0, 0.5);
+  --grille-line: rgba(214, 180, 104, 0.2);
+  --stage-glow: rgba(224, 188, 108, 0.1);
+}
+
+.gv-skin-high-gain {
+  --tolex-hi: #4a4f57;
+  --tolex: #272b31;
+  --tolex-lo: #0e1013;
+  --tolex-stitch: rgba(190, 200, 214, 0.5);
+  --panel-hi: #eef2f6;
+  --panel: #a6afb9;
+  --panel-lo: #5b6470;
+  --panel-ink: #0e1319;
+  --panel-ink-dim: #333d48;
+  --accent: #7fe0fa;
+  --accent-glow: rgba(127, 224, 250, 0.55);
+  --logo: #0f1419;
+  --knob-skirt: #14181d;
+  --knob-skirt-hi: #5c6571;
+  --knob-face-hi: #67727f;
+  --knob-face: #1c2229;
+  --knob-face-lo: #080b0e;
+  --knob-pointer: #c9f2ff;
+  --grille-base: #121519;
+  --grille-a: rgba(190, 214, 232, 0.2);
+  --grille-b: rgba(0, 0, 0, 0.6);
+  --grille-line: rgba(0, 0, 0, 0.5);
+  --grille-step: 4px;
+  --lamp-on: #9fe9ff;
+  --lamp-glow: rgba(127, 224, 250, 0.85);
+  --lamp-glow-soft: rgba(127, 224, 250, 0.3);
+  --stage-glow: rgba(127, 224, 250, 0.1);
+}
+
+.gv-skin-acoustic-amp {
+  --tolex-hi: #b8733f;
+  --tolex: #7a4523;
+  --tolex-lo: #3b1f0f;
+  --tolex-stitch: rgba(240, 205, 150, 0.5);
+  --serial-ink: rgba(255, 232, 200, 0.62);
+  --panel-hi: #f4e4c2;
+  --panel: #c9aa74;
+  --panel-lo: #7e6037;
+  --panel-ink: #281909;
+  --panel-ink-dim: #4d381c;
+  --accent: #f4c781;
+  --accent-glow: rgba(244, 199, 129, 0.5);
+  --logo: #2a1a09;
+  --knob-skirt: #3a2312;
+  --knob-skirt-hi: #7f5a38;
+  --knob-face-hi: #f6e7cb;
+  --knob-face: #d8bc8e;
+  --knob-face-lo: #8a6a40;
+  --knob-pointer: #3b2411;
+  --grille-base: #a48355;
+  --grille-a: rgba(255, 236, 200, 0.3);
+  --grille-b: rgba(62, 38, 16, 0.34);
+  --grille-line: rgba(60, 36, 14, 0.4);
+  --stage-glow: rgba(244, 199, 129, 0.1);
+}
+
+/* -------------------------------------------------------------- Stage UI -- */
+
+.gv-amp-kicker {
+  margin: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.gv-amp-stage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.gv-amp-stage__title {
+  margin: 4px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f2f5f9;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.gv-amp-stage__subtitle {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: #8b96a7;
+}
+
+.gv-amp-stage__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.gv-stage-toggle,
+.gv-ir-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #2a323e;
+  background: #0d1117;
+  color: #9aa5b5;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gv-stage-toggle:hover,
+.gv-ir-toggle:hover {
+  border-color: #4a5668;
+  color: #e6ebf2;
+}
+
+.gv-stage-toggle.is-on,
+.gv-ir-toggle.is-on {
+  border-color: var(--accent);
+  color: #f2f5f9;
+  box-shadow: inset 0 0 14px -8px var(--accent);
+}
+
+.gv-stage-toggle__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #37404c;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.7);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.is-on > .gv-stage-toggle__dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.gv-stage-status {
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid #2a323e;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+}
+
+.gv-stage-status.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 14px -8px var(--accent);
+}
+
+.gv-stage-status.is-off {
+  color: #7b8492;
+}
+
+/* Selector de modelos: placas metálicas grabadas. */
+.gv-model-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2c3440 transparent;
+}
+
+.gv-model-tab {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 12px 6px;
+  border-radius: 6px;
+  border: 1px solid #2a323e;
+  background: linear-gradient(180deg, #1b212a, #10141a);
+  color: #a6b0bf;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gv-model-tab:hover:not(:disabled) {
+  border-color: #55627a;
+  transform: translateY(-1px);
+}
+
+.gv-model-tab.is-active {
+  border-color: var(--accent);
+  color: #f6f8fb;
+  box-shadow: 0 0 0 1px var(--accent), 0 8px 18px -8px var(--accent-glow);
+}
+
+.gv-model-tab.is-active::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.gv-model-tab:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.gv-model-tab__name {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.gv-model-tab__hint {
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7f8a9a;
+}
+
+.gv-amp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.gv-amp-tab {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #2a323e;
+  background: #10141a;
+  color: #9aa5b5;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.gv-amp-tab.is-active {
+  border-color: var(--accent);
+  color: #f2f5f9;
+}
+
+/* --------------------------------------------------------------- Rig/amp -- */
+
+.gv-rig {
+  margin-top: clamp(14px, 2vw, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.gv-amp {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+}
+
+.gv-amp__handle,
+.gv-cab__handle {
+  position: relative;
+  z-index: 0;
+  width: min(46%, 340px);
+  height: 26px;
+  margin: 0 auto -3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px 15px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 0;
+  background: linear-gradient(180deg, #2b2a29, #0d0c0c 70%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.14),
+    0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+.gv-amp__handle-strap,
+.gv-cab__handle-strap {
+  width: 64%;
+  height: 9px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  background: linear-gradient(180deg, var(--tolex-hi), var(--tolex) 60%, var(--tolex-lo));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.gv-amp__shell,
+.gv-cab__shell {
+  position: relative;
+  z-index: 1;
+  padding: clamp(10px, 1.5vw, 18px);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: var(--tolex);
+  background-image:
+    radial-gradient(circle at 22% 0%, rgba(255, 255, 255, 0.13), transparent 52%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.34) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--tolex-hi), var(--tolex) 46%, var(--tolex-lo));
+  box-shadow:
+    0 34px 54px -24px rgba(0, 0, 0, 0.85),
+    0 8px 14px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.gv-amp__shell::before,
+.gv-cab__shell::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 13px;
+  border: 1px dashed var(--tolex-stitch);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Madera para el modelo acústico. */
+.gv-skin-acoustic-amp .gv-amp__shell,
+.gv-skin-acoustic-amp .gv-cab__shell {
+  background-color: #7a4523;
+  background-image:
+    repeating-linear-gradient(
+      93deg,
+      rgba(0, 0, 0, 0.2) 0 1px,
+      transparent 1px 7px,
+      rgba(255, 224, 176, 0.09) 7px 8px,
+      transparent 8px 15px
+    ),
+    radial-gradient(ellipse at 28% 0%, rgba(255, 216, 154, 0.38), transparent 55%),
+    linear-gradient(180deg, #b26c38, #7a4422 48%, #3d2110);
+}
+
+/* Esquineros metálicos y tornillos. */
+.gv-corners,
+.gv-screws {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.gv-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #e3e8ee 0%, #8e97a2 38%, #3b424b 72%, #1e2329 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.6),
+    0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.gv-corner--tl {
+  top: -1px;
+  left: -1px;
+  border-radius: 17px 3px 8px 3px;
+}
+.gv-corner--tr {
+  top: -1px;
+  right: -1px;
+  border-radius: 3px 17px 3px 8px;
+}
+.gv-corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-radius: 8px 3px 17px 3px;
+}
+.gv-corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-radius: 3px 8px 3px 17px;
+}
+
+.gv-screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f2f5f8 0%, #9aa2ac 42%, #454c55 78%, #1c2026 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.gv-screw::before,
+.gv-screw::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgba(20, 24, 29, 0.8);
+  border-radius: 1px;
+}
+.gv-screw::before {
+  width: 6px;
+  height: 1.4px;
+  transform: translate(-50%, -50%) rotate(38deg);
+}
+.gv-screw::after {
+  width: 1.4px;
+  height: 6px;
+  transform: translate(-50%, -50%) rotate(38deg);
+}
+.gv-screw--tl {
+  top: 14px;
+  left: 14px;
+}
+.gv-screw--tr {
+  top: 14px;
+  right: 14px;
+}
+.gv-screw--bl {
+  bottom: 14px;
+  left: 14px;
+}
+.gv-screw--br {
+  bottom: 14px;
+  right: 14px;
+}
+
+/* ---------------------------------------------------------- Panel metálico -- */
+
+.gv-amp__panel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(96px, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 14px);
+  padding: clamp(12px, 1.4vw, 18px) clamp(10px, 1.4vw, 18px);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  color: var(--panel-ink);
+  background-color: var(--panel);
+  background-image:
+    linear-gradient(180deg, var(--panel-hi) 0%, var(--panel) 42%, var(--panel-lo) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.gv-amp__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.07) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0.55;
+}
+
+.gv-amp__panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gv-amp__panel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 38%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent);
+  pointer-events: none;
+}
+
+.gv-amp__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: clamp(8px, 1vw, 12px);
+  border-right: 1px solid rgba(0, 0, 0, 0.28);
+  min-width: 0;
+}
+
+.gv-amp__logo {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(0.98rem, 1.35vw, 1.24rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--logo);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.34),
+    0 -1px 1px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.gv-amp__model-name {
+  align-self: flex-start;
+  margin-top: 5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.1);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--panel-ink);
+  white-space: nowrap;
+}
+
+.gv-amp__series {
+  margin-top: 3px;
+  font-size: 0.5rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--panel-ink-dim);
+  white-space: nowrap;
+}
+
+/* Controles / perillas */
+.gv-amp__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px clamp(6px, 1vw, 14px);
+  min-width: 0;
+}
+
+.gv-knob-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.gv-knob-group + .gv-knob-group {
+  padding-left: clamp(6px, 1vw, 12px);
+}
+
+.gv-knob-group + .gv-knob-group::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 14px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(0, 0, 0, 0.34) 18%,
+    rgba(0, 0, 0, 0.34) 82%,
+    transparent
+  );
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+
+.gv-knob-group__knobs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 2px;
+}
+
+.gv-knob-group__title {
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--panel-ink-dim);
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* Utilidades del panel: piloto, interruptor y jack. */
+.gv-amp__utility {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-left: clamp(5px, 0.8vw, 10px);
+  border-left: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.gv-jewel-wrap,
+.gv-power-wrap,
+.gv-jack-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.gv-amp__caption {
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--panel-ink-dim);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gv-jewel {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #3a3e44;
+  background: radial-gradient(circle at 35% 30%, #5c2c24 0%, #2b100c 58%, #120606 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.75),
+    0 1px 2px rgba(255, 255, 255, 0.22);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gv-jewel.is-on {
+  border-color: #7c8086;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff5dd 0%,
+    var(--lamp-on) 40%,
+    #9c1f12 100%
+  );
+  box-shadow:
+    0 0 10px 2px var(--lamp-glow),
+    0 0 26px 8px var(--lamp-glow-soft),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+.gv-power {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  background: linear-gradient(180deg, #2d3137, #0b0d10);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+
+.gv-power:active {
+  transform: translateY(1px);
+}
+
+.gv-power.is-on {
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.85),
+    0 0 0 1px var(--accent),
+    0 0 12px -3px var(--accent-glow);
+}
+
+.gv-power__rocker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #3e434b, #1d2127);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background 0.15s ease;
+}
+
+.gv-power.is-on .gv-power__rocker {
+  background: linear-gradient(180deg, #4a5059, #242930);
+}
+
+.gv-power__mark {
+  font-size: 0.56rem;
+  font-weight: 900;
+  color: #7b838e;
+  line-height: 1;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.gv-power.is-on .gv-power__mark--on {
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--accent-glow);
+  transform: translateY(1px);
+}
+
+.gv-power:not(.is-on) .gv-power__mark--off {
+  color: #eef2f6;
+  transform: translateY(1px);
+}
+
+.gv-power-state {
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--panel-ink-dim);
+}
+
+.gv-power.is-on + .gv-power-state {
+  color: var(--panel-ink);
+}
+
+.gv-jack {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0f3f6, #9aa2ab 42%, #474d55 72%, #1d2126);
+  box-shadow:
+    inset 0 0 2px rgba(0, 0, 0, 0.7),
+    0 2px 4px rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+}
+
+.gv-jack__nut {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#5c636c 0 20deg, #2b3037 20deg 45deg);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.gv-jack__hole {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 40%, #000 0%, #050505 58%, #1c2024 100%);
+  box-shadow:
+    inset 0 2px 3px #000,
+    0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+/* --------------------------------------------------------- Perillas (Knob) -- */
+
+.gv-knob-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 72px;
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gv-knob-label {
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--panel-ink);
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.gv-knob {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: ns-resize;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gv-knob:active {
+  cursor: grabbing;
+}
+
+.gv-knob:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 14px 2px var(--accent-glow);
+}
+
+.gv-knob__scale {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gv-knob__arc {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.22);
+  stroke-width: 1.2;
+}
+
+.gv-knob__progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 2px var(--accent-glow));
+}
+
+.gv-knob__tick {
+  stroke: var(--knob-tick);
+  stroke-width: 1;
+  opacity: 0.72;
+}
+
+.gv-knob__tick.is-major {
+  stroke-width: 1.6;
+  opacity: 1;
+}
+
+.gv-knob__numeral {
+  fill: var(--knob-num);
+  font-family: 'Bahnschrift', 'DIN Alternate', 'Franklin Gothic Medium', sans-serif;
+  font-stretch: condensed;
+  font-size: 7.2px;
+  font-weight: 700;
+}
+
+.gv-knob__knurl {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--knob-skirt) 0deg 6deg,
+    var(--knob-skirt-hi) 6deg 9deg,
+    var(--knob-skirt) 9deg 15deg
+  );
+  box-shadow:
+    0 5px 9px rgba(0, 0, 0, 0.6),
+    0 1px 2px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.65);
+  will-change: transform;
+}
+
+.gv-knob__cap {
+  position: absolute;
+  inset: 4.5px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 34% 26%,
+    var(--knob-face-hi) 0%,
+    var(--knob-face) 46%,
+    var(--knob-face-lo) 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.24),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.68),
+    0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.gv-knob__pointer {
+  position: absolute;
+  top: 3px;
+  width: 3px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--knob-pointer);
+  box-shadow:
+    0 0 4px var(--accent-glow),
+    0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+.gv-knob-value {
+  min-width: 38px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(6, 8, 10, 0.84);
+  color: var(--accent);
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-shadow: 0 0 6px var(--accent-glow);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.gv-knob-cell.is-disabled .gv-knob {
+  cursor: not-allowed;
+}
+
+.gv-knob-cell.is-disabled .gv-knob__knurl {
+  opacity: 0.55;
+  filter: grayscale(0.45);
+}
+
+.gv-knob-cell.is-disabled .gv-knob-value {
+  opacity: 0.5;
+  text-shadow: none;
+}
+
+.gv-knob-cell.is-disabled .gv-knob__progress {
+  opacity: 0.35;
+  filter: none;
+}
+
+.gv-knob-midi {
+  min-height: 0;
+  line-height: 1;
+}
+
+.gv-midi-chip {
+  margin-top: 1px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 10, 13, 0.75);
+  color: #aeb7c4;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gv-midi-chip:hover:not(:disabled) {
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.gv-midi-chip.is-learning {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.gv-midi-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------ Combo y altavoces -- */
+
+.gv-amp__combo {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(10px, 1.4vw, 16px);
+  padding: clamp(8px, 1.1vw, 12px);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.18));
+}
+
+.gv-amp__combo-cloth,
+.gv-cab__cloth {
+  position: relative;
+  border-radius: 8px;
+  border: 2px solid rgba(0, 0, 0, 0.62);
+  background-color: var(--grille-base);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      var(--grille-a) 0 1px,
+      transparent 1px var(--grille-step)
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--grille-a) 0 1px,
+      transparent 1px var(--grille-step)
+    ),
+    repeating-linear-gradient(
+      45deg,
+      var(--grille-b) 0 1px,
+      transparent 1px calc(var(--grille-step) * 1.4)
+    ),
+    radial-gradient(ellipse at 50% 32%, rgba(255, 255, 255, 0.12), transparent 62%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.55));
+  box-shadow:
+    inset 0 12px 26px rgba(0, 0, 0, 0.72),
+    inset 0 -6px 16px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+/* Rejilla de diamantes para el modelo británico vintage. */
+.gv-skin-class-a-chime .gv-amp__combo-cloth,
+.gv-skin-class-a-chime .gv-cab__cloth {
+  background-color: #112117;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(214, 180, 104, 0.4) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, rgba(214, 180, 104, 0.4) 0 1px, transparent 1px 16px),
+    radial-gradient(circle at 50% 30%, rgba(110, 200, 148, 0.15), transparent 60%),
+    linear-gradient(180deg, #16281c, #0a130d);
+}
+
+.gv-amp__combo-cloth::after,
+.gv-cab__cloth::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, var(--grille-line) 0 1px, transparent 1px var(--grille-step)),
+    repeating-linear-gradient(-45deg, var(--grille-line) 0 1px, transparent 1px var(--grille-step));
+  opacity: 0.55;
+}
+
+.gv-amp__combo-cloth {
+  min-height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 2.4vw, 28px);
+}
+
+.gv-amp__combo-logo,
+.gv-cab__logo {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(4, 5, 7, 0.68);
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.gv-amp__combo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-top: 8px;
+  padding: 0 4px;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--serial-ink);
+}
+
+.gv-amp__combo-serial {
+  opacity: 0.75;
+}
+
+/* Baffle y conos */
+.gv-baffle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(12px, 2.2vw, 26px);
+  width: 100%;
+}
+
+.gv-baffle--1x8 {
+  grid-template-columns: 1fr;
+}
+.gv-baffle--1x10 {
+  grid-template-columns: 1fr;
+}
+.gv-baffle--1x12 {
+  grid-template-columns: 1fr;
+}
+.gv-baffle--2x12 {
+  grid-template-columns: repeat(2, auto);
+}
+.gv-baffle--4x12 {
+  grid-template-columns: repeat(2, auto);
+}
+
+.gv-baffle--1x10.has-tweeter {
+  grid-template-columns: auto auto;
+  align-items: center;
+}
+
+.gv-baffle--1x8 .gv-cone {
+  width: clamp(98px, 20vw, 142px);
+}
+.gv-baffle--1x10 .gv-cone {
+  width: clamp(116px, 24vw, 170px);
+}
+.gv-baffle--1x12 .gv-cone {
+  width: clamp(128px, 28vw, 194px);
+}
+.gv-baffle--2x12 .gv-cone {
+  width: clamp(102px, 19vw, 166px);
+}
+.gv-baffle--4x12 .gv-cone {
+  width: clamp(92px, 15.5vw, 148px);
+}
+
+.gv-cone {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    0 12px 20px rgba(0, 0, 0, 0.68),
+    0 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.gv-cone__surround {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      transparent 0 56%,
+      #070707 56% 63%,
+      #262626 63% 71%,
+      #0b0b0b 71% 80%,
+      #232323 80% 87%,
+      #070707 87% 100%
+    );
+  box-shadow:
+    inset 0 6px 12px rgba(0, 0, 0, 0.75),
+    inset 0 -4px 8px rgba(255, 255, 255, 0.07);
+}
+
+.gv-cone__cone {
+  width: 72%;
+  height: 72%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.24), transparent 56%),
+    repeating-radial-gradient(circle at 50% 50%, #2f2f2f 0 2px, #181818 2px 4px),
+    radial-gradient(circle at 50% 50%, #3a3a3a, #0b0b0b 82%);
+  box-shadow:
+    inset 0 8px 14px rgba(0, 0, 0, 0.78),
+    inset 0 -6px 10px rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.75);
+  transform: scale(var(--cone-pulse, 1));
+  transition: transform 70ms linear;
+  will-change: transform;
+}
+
+.gv-cone__dustcap {
+  width: 31%;
+  height: 31%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #565656, #171717 56%, #000 100%);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.85),
+    inset 0 2px 3px rgba(255, 255, 255, 0.18);
+}
+
+.gv-cone--tweeter {
+  width: 58px !important;
+}
+
+.gv-cone--tweeter .gv-cone__surround {
+  background:
+    radial-gradient(
+      circle,
+      transparent 0 44%,
+      #0d0d0d 44% 55%,
+      #3a3a3a 55% 72%,
+      #090909 72% 100%
+    );
+}
+
+.gv-cone--tweeter .gv-cone__cone {
+  width: 62%;
+  height: 62%;
+}
+
+/* -------------------------------------------------------- Gabinete separado -- */
+
+.gv-rig__cab {
+  align-self: center;
+}
+
+.gv-cab {
+  position: relative;
+  width: min(100%, var(--cab-width, 560px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gv-cab--1x8 {
+  --cab-width: 340px;
+}
+.gv-cab--1x10 {
+  --cab-width: 380px;
+}
+.gv-cab--1x12 {
+  --cab-width: 450px;
+}
+.gv-cab--2x12 {
+  --cab-width: 580px;
+}
+.gv-cab--4x12 {
+  --cab-width: 520px;
+}
+
+.gv-cab__shell {
+  width: 100%;
+}
+
+.gv-cab__cloth {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 2.6vw, 28px) clamp(14px, 2.4vw, 26px) clamp(24px, 3vw, 34px);
+}
+
+.gv-cab__plate {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #eef1f4, #9aa1aa 46%, #5a616a);
+  color: #1a1e24;
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.gv-cab__badge {
+  margin-top: 8px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0b36a;
+}
+
+/* -------------------------------------------------------- Franja gabinete -- */
+
+.gv-cab-strip {
+  --panel-ink: #e8edf4;
+  --panel-ink-dim: #8b96a7;
+  --knob-tick: #8b96a7;
+  --knob-num: #7f8b9b;
+
+  margin-top: clamp(16px, 2.2vw, 26px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #242c37;
+  background: linear-gradient(180deg, #151a21, #0d1015);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.gv-cab-strip .gv-knob-label {
+  text-shadow: none;
+}
+
+.gv-cab-strip .gv-knob-cell {
+  width: 70px;
+}
+
+.gv-cab-strip .gv-knob {
+  width: 68px;
+  height: 68px;
+}
+
+.gv-cab-strip .gv-knob__knurl {
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+}
+
+.gv-cab-strip__info {
+  flex: 1 1 220px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.72rem;
+  color: #8b96a7;
+}
+
+.gv-cab-strip__info strong {
+  font-size: 0.95rem;
+  color: #e8edf4;
+}
+
+.gv-cab-strip__kicker {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.gv-field {
+  flex: 1 1 180px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b96a7;
+}
+
+.gv-field--size {
+  flex: 0 1 104px;
+}
+
+.gv-field select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #2a323e;
+  background: #0b0f14;
+  color: #e8edf4;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.gv-field select:disabled {
+  opacity: 0.5;
+}
+
+.gv-cab-strip__knob {
+  display: flex;
+  align-items: center;
+}
+
+.gv-ir-import {
+  flex: 1 1 100%;
+  padding-top: 10px;
+  border-top: 1px solid #1e2530;
+  font-size: 0.72rem;
+  color: #93a0b1;
+}
+
+.gv-ir-import summary {
+  cursor: pointer;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b7c2d0;
+}
+
+.gv-ir-import__body {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gv-ir-import__body p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+.gv-ir-import input[type='file'] {
+  max-width: 100%;
+  font-size: 0.72rem;
+  color: #93a0b1;
+}
+
+.gv-ir-import input::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #0b0e12;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gv-ir-import a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------------------- Estado vacío -- */
+
+.gv-amp-stage--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.gv-amp-empty {
+  max-width: 58ch;
+  text-align: center;
+  padding: 18px 8px;
+}
+
+.gv-amp-empty h2 {
+  margin: 8px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  color: #f2f5f9;
+}
+
+.gv-amp-empty p {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #8b96a7;
+}
+
+.gv-amp-empty__actions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gv-amp-add {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #334052;
+  background: linear-gradient(180deg, #1b222c, #10151c);
+  color: #e8edf4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.gv-amp-add:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Apagado: panel ligeramente atenuado, sin animación de conos. */
+.gv-amp-stage.is-standby .gv-amp__panel {
+  filter: saturate(0.86) brightness(0.94);
+}
+
+.gv-amp.is-off .gv-amp__panel {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* ----------------------------------------------------------- Responsive -- */
+
+@media (max-width: 1240px) {
+  .gv-amp__panel {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+  }
+
+  .gv-amp__brand {
+    align-items: center;
+    padding-right: 0;
+    border-right: 0;
+    text-align: center;
+  }
+
+  .gv-amp__model-name {
+    align-self: center;
+  }
+
+  .gv-amp__utility {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(14px, 4vw, 30px);
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 4px;
+  }
+
+  .gv-knob-group + .gv-knob-group {
+    padding-left: 0;
+  }
+
+  .gv-knob-group + .gv-knob-group::before {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .gv-amp-stage {
+    border-radius: 1rem;
+    padding: 12px;
+  }
+
+  .gv-amp-stage__bar {
+    align-items: flex-start;
+  }
+
+  .gv-amp__shell,
+  .gv-cab__shell {
+    padding: 9px;
+    border-radius: 14px;
+  }
+
+  .gv-amp__panel {
+    padding: 12px 8px;
+  }
+
+  .gv-amp__combo-cloth {
+    min-height: 140px;
+    padding: 16px 10px 24px;
+  }
+
+  .gv-cab-strip {
+    padding: 12px;
+  }
+
+  .gv-field,
+  .gv-field--size {
+    flex: 1 1 140px;
+    max-width: none;
+  }
+
+  .gv-cab-strip__knob {
+    margin-left: 2px;
+  }
+
+  .gv-screw--tl,
+  .gv-screw--tr {
+    top: 9px;
+  }
+  .gv-screw--bl,
+  .gv-screw--br {
+    bottom: 9px;
+  }
+  .gv-screw--tl,
+  .gv-screw--bl {
+    left: 9px;
+  }
+  .gv-screw--tr,
+  .gv-screw--br {
+    right: 9px;
+  }
+
+  .gv-corner {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 440px) {
+  .gv-knob-cell {
+    width: 64px;
+  }
+
+  .gv-knob {
+    width: 64px;
+    height: 64px;
+  }
+
+  .gv-knob__knurl {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+  }
+
+  .gv-knob__cap {
+    inset: 4px;
+  }
+
+  .gv-knob__pointer {
+    height: 9px;
+  }
+
+  .gv-knob-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+
+  .gv-amp__controls {
+    gap: 6px 8px;
+  }
+
+  .gv-cab-strip .gv-knob-cell {
+    width: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-cone__cone {
+    transform: none !important;
+    transition: none;
+  }
+
+  .gv-model-tab,
+  .gv-stage-toggle,
+  .gv-ir-toggle,
+  .gv-power,
+  .gv-power__rocker,
+  .gv-jewel,
+  .gv-stage-toggle__dot,
+  .gv-amp-add {
+    transition: none;
+  }
+
+  .gv-model-tab:hover:not(:disabled),
+  .gv-amp-add:hover {
+    transform: none;
+  }
+}

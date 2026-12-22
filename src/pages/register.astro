@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AuthPage from '../components/studio/AuthPage';
+---
+
+<Layout title="Guitarverse · Crear cuenta">
+  <AuthPage register={true} client:only="react" />
+</Layout>
