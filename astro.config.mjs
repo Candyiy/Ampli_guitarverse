@@ -10,5 +10,5 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: 'https://github.com/Candyiy/Ampli_guitarverse/settings/pages',
+  site: 'https://github.com/Candyiy/Ampli_guitarverse',
 });
