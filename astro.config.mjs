@@ -11,5 +11,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://github.com/Candyiy/Ampli_guitarverse/',
-  base: '/Ampli_guitarverse/',
+  base: '/Ampli_guitarverse',
 });
